@@ -193,15 +193,52 @@
     }
 
     .hero-cta {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: inline-flex; align-items: center; gap: .75rem;
       background: var(--gold); color: #0f1923;
       padding: .85rem 2.2rem; border-radius: 2px;
       font-weight: 700; font-size: .9rem; letter-spacing: .06em;
       text-transform: uppercase; text-decoration: none;
-      transition: background .2s, transform .15s;
+      box-shadow: 0 0 0 rgba(245,200,66,0);
+      transition: background .2s, transform .15s, box-shadow .25s;
     }
-    .hero-cta:hover { background: #ffd84d; transform: translateY(-2px); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: -75%;
+      left: -65%;
+      z-index: 1;
+      width: 34%;
+      height: 250%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+      transform: rotate(22deg);
+      animation: hero-cta-shine 4.2s ease-in-out infinite;
+    }
+
+    .hero-cta span,
+    .hero-cta svg { position: relative; z-index: 2; }
+    .hero-cta:hover {
+      background: #ffd84d;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(245,200,66,.28);
+    }
     .hero-cta svg { width: 16px; height: 16px; }
+
+    @keyframes hero-cta-shine {
+      0%, 18% { left: -65%; opacity: 0; }
+      28% { opacity: .9; }
+      58%, 100% { left: 145%; opacity: 0; }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta::before,
+      .hero-cta::after { animation: none; }
+    }
 
     section { padding: 6rem 6vw; }
     .section-label {
@@ -539,10 +576,10 @@
       <p class="hero-sub">
         Kegalu Vidyalaya Photographic Art Society rooted in 1959, we blend tradition with fresh vision, using light and frame to reflect who we were, who we are, and who we will become.
       </p>
-      <a class="hero-cta" onclick="scrollDown()">
-      <!--<a class="hero-cta" href="https://kvpas-official.com/competition.html">-->
+      <!--<a class="hero-cta" onclick="scrollDown()">-->
+      <a class="hero-cta" href="https://kvpas-official.com/competition-gallery.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M20.188 10.934C20.717 11.416 21 11.698 21 12c0 .302-.283.584-.812 1.066C19.056 14.08 16.309 16 12 16s-7.056-1.92-8.188-2.934C3.283 12.584 3 12.302 3 12c0-.302.283-.584.812-1.066C4.944 9.92 7.691 8 12 8s7.056 1.92 8.188 2.934z"/></svg>
-        EXPLORE
+        <span>Competition Gallery</span>
       </a>
     </div>
   </section>
