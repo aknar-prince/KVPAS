@@ -1,6 +1,6 @@
 # KVPAS — Kegalu Vidyalaya Photographic Art Society
 
-Official website of the **Kegalu Vidyalaya Photographic Art Society (KVPAS)**, established in 1959 as one of the school's oldest student societies. The site showcases our events, team, annual photographic competition (PRABHA) and competition results.
+Official website of the **Kegalu Vidyalaya Photographic Art Society (KVPAS).** Established in 1959, we are proudly one of the first 10 photographic societies ever started in Sri Lankan schools, and one of our school's oldest student societies. This site showcases our events, our team, our annual photographic competition (PRABHA) and its results.
 
 🌐 **Live site:** https://kvpas-official.com
 
