@@ -202,7 +202,7 @@ Please keep the existing structure: shared styles live in `styles.css` and share
 
 ## Team & Contact
 
-- **Website developer / maintainer:** [Aknar](https://github.com/aknar-prince)
+- **Website developer / maintainer:** [Randhika Kulasekara](https://github.com/aknar-prince)
 - **Email:** vidyalionsphotography@gmail.com
 - **Facebook:** [facebook.com/kvpas.official](https://facebook.com/kvpas.official)
 - **Instagram:** [@kvpas.official](https://instagram.com/kvpas.official)
