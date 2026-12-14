@@ -24,9 +24,8 @@
   <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
   <link rel="manifest" href="favicon/site.webmanifest">
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@400;700;900&family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --bg-deep:    #0f1923;
       --bg-main:    #1a2a3a;
@@ -40,65 +39,17 @@
       --footer-text: #a0a9b1;
       --border:     rgba(245,200,66,0.18);
     }
-
-    html { scroll-behavior: smooth; }
     body {
       background: var(--bg-deep);
       color: var(--footer-text);
-      font-family: 'Inter', sans-serif;
+      font-family: "Inter", sans-serif;
       overflow-x: hidden;
     }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 4vw;
-      background: rgba(15,25,35,0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-links {
-      font-family: 'Big Shoulders Stencil Display', cursive;
-      display: flex; gap: 2rem; list-style: none;
-    }
-    .nav-links a {
-      color: #c7d5e3; text-decoration: none;
-      font-size: larger; font-weight: 600; letter-spacing: .09em;
-      text-transform: uppercase; transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-links a.active { color: var(--gold); }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 32px; height: 32px;
-      background: none; border: none;
-      cursor: pointer;
-      z-index: 210;
-    }
-    .menu-toggle span { display: block; width: 100%; height: 2px; background: var(--gold-dim); }
-    .mobile-nav {
-      position: fixed; top: 0; right: 0;
-      width: 78vw; max-width: 320px; height: 100vh;
-      background: var(--bg-deep);
-      border-left: 1px solid var(--border);
-      z-index: 200;
-      transform: translateX(100%);
-      transition: transform .3s ease;
-      padding: 2rem;
-    }
-    .mobile-nav.open { transform: translateX(0); }
-    .mobile-nav ul { list-style: none; margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
     .mobile-nav a {
-      font-family: 'Big Shoulders Stencil Display', cursive;
+      font-family: "Big Shoulders Stencil Display", cursive;
       color: var(--text); text-decoration: none;
       font-size: 1.3rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
     }
-    .mobile-nav a:hover { color: var(--gold); }
-    .mobile-nav-close { background: none; border: none; color: var(--text); font-size: 1.8rem; cursor: pointer; float: right; }
 
     #cover {
       min-height: 41vh;
@@ -110,21 +61,20 @@
       overflow: hidden;
     }
     #cover::before {
-      content: '';
+      content: "";
       position: absolute; inset: 0;
       background: linear-gradient(to top, rgb(0 0 0 / 40%) 0%, rgb(17 43 68 / 45%) 55%, rgb(38 53 68) 100%);
       pointer-events: none;
     }
-    .cover-content { position: relative; z-index: 2; }
     .cover-eyebrow {
-      font-family: 'Big Shoulders Stencil Display', cursive;
+      font-family: "Big Shoulders Stencil Display", cursive;
       display: flex; justify-content: center; align-items: center; gap: .6rem;
       font-size: 4.75rem; font-weight: 600; letter-spacing: .18em;
       text-transform: uppercase; color: var(--text);
       margin-bottom: 1rem;
     }
     .cover-eyebrow::before, .cover-eyebrow::after {
-      content: ''; display: block; width: 111px; height: 10px; background: var(--gold);
+      content: ""; display: block; width: 111px; height: 10px; background: var(--gold);
     }
 
     #countdown {
@@ -133,7 +83,7 @@
       text-align: center;
     }
     .countdown-title {
-      font-family: 'Big Shoulders Stencil Display', cursive;
+      font-family: "Big Shoulders Stencil Display", cursive;
       font-size: 2.6rem; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase; color: var(--text);
       margin-bottom: 3rem;
@@ -148,7 +98,7 @@
       width: 150px; padding: 1.5rem 0 1.2rem;
     }
     .countdown-num {
-      font-family: 'Inter', sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 3.4rem; font-weight: 600; color: var(--text);
       line-height: 1; margin-bottom: .6rem;
     }
@@ -158,7 +108,7 @@
     }
 
     .rules-title {
-      font-family: 'Playfair Display', serif;
+      font-family: "Playfair Display", serif;
       font-size: clamp(1.9rem, 3.6vw, 2.6rem);
       font-weight: 600; color: var(--text);
       margin-bottom: 1rem;
@@ -183,7 +133,7 @@
       width: 40px; height: 48px; flex-shrink: 0;
       background: #d64545; border-radius: 4px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Inter', sans-serif; font-size: .58rem; font-weight: 700;
+      font-family: "Inter", sans-serif; font-size: .58rem; font-weight: 700;
       letter-spacing: .04em; color: #fff;
     }
     .pdf-info { text-align: left; }
@@ -218,7 +168,7 @@
     }
     .gallery-link-btn:hover { background: var(--bg-gold); }
     .btn-title {
-      font-family: 'Big Shoulders Stencil Display', cursive;
+      font-family: "Big Shoulders Stencil Display", cursive;
       font-size: 1.4rem; font-weight: 700; letter-spacing: .2em;
       color: var(--bg-gold);
       transition: color .25s ease;
@@ -244,11 +194,6 @@
     .contact-logo { 
       text-align: center;
     }
-    .footer-para {
-      font-size: medium; color: #e8edf2ad;
-      text-align: center; line-height: 1.8;
-      font-style: normal; max-width: 735px;
-    }
     .footer-socials { display: flex; gap: 1rem; justify-content: center; }
     .social-btn {
       width: 54px; height: 54px;
@@ -257,12 +202,6 @@
       display: flex; align-items: center; justify-content: center;
       color: var(--text); text-decoration: none;
       transition: color .2s, border-color .2s, transform .2s, background .2s;
-    }
-    .social-btn svg { width: 22px; height: 22px; }
-    .social-btn:hover {
-      color: var(--gold); border-color: var(--gold);
-      background: rgba(245,200,66,.08);
-      transform: translateY(-3px);
     }
     .footer-privacy {
       color: var(--fooster-text); font-size: .88rem;
@@ -280,22 +219,12 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center; gap: 1.2rem;
     }
-    .footer-bottom-bar > a:nth-child(2) { justify-self: center; }
-    .footer-bottom-bar > a:last-child   { justify-self: end; }
     .footer-contact-item {
       display: flex; align-items: center;
       gap: .65rem; color: var(--text-muted); font-size: .85rem;
       text-decoration: none; transition: color .2s;
     }
-    .footer-contact-item:hover { color: var(--gold); }
-    .footer-contact-item:hover svg { color: var(--gold); }
-    .footer-contact-item svg { width: 22px; height: 22px; color: var(--gold); flex-shrink: 0; }
     .footer-phone-block { display: flex; flex-direction: column; text-align: left; }
-    .footer-phone-label {
-      font-size: .62rem; font-weight: 1000;
-      letter-spacing: .16em; text-transform: uppercase;
-      color: var(--text-muted); line-height: 1; margin-bottom: .18rem;
-    }
 
     footer {
       background: #2b2e31;
@@ -305,25 +234,15 @@
       grid-template-columns: 1fr 1fr 1fr;
       align-items: center; gap: 1rem;
     }
-    .footer-logo { font-family: Montserrat, sans-serif; color: #b9b9b9; font-size: medium; font-weight: 100; }
-    .footer-copy { color: #989898; font-size: .8rem; text-align: center; }
-    .fooster-logo { text-align: right; }
 
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 780px) {
       .footer-bottom-bar { grid-template-columns: 1fr; }
-      .footer-bottom-bar > a:nth-child(2),
-      .footer-bottom-bar > a:last-child { justify-self: start; }
       footer { grid-template-columns: 1fr; text-align: center; }
-      .fooster-logo { text-align: center; }
       .countdown-box { width: 100px; }
       .countdown-num { font-size: 2.2rem; }
-    }
-    @media (max-width: 815px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: flex; }
     }
 
     .shutter-overlay {
@@ -363,7 +282,7 @@
 
     .shutter-status {
       display: inline-flex; align-items: center; gap: .65rem;
-      font-family: 'Big Shoulders Stencil Display', cursive;
+      font-family: "Big Shoulders Stencil Display", cursive;
       font-size: 2rem; font-weight:700; letter-spacing: .24em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 1rem;
     }
@@ -453,7 +372,7 @@
         Categories, image specs, and judging criteria are all covered in the document below.
       </p>
 
-      <a href="https://drive.google.com/file/d/1wSp_Zq6GL6wAmQ8v2QNtAFCc6I9O8ECN/view?usp=sharing" target="_blank" class="pdf-card">
+      <a href="https://drive.google.com/file/d/1wSp_Zq6GL6wAmQ8v2QNtAFCc6I9O8ECN/view?usp=sharing" target="_blank" rel="noopener" class="pdf-card">
         <div class="pdf-icon">PDF</div>
         <div class="pdf-info">
           <div class="pdf-name">PRABHA '26 Rules &amp; Regulations</div>
@@ -462,7 +381,7 @@
       </a>
 
       <div class="cta-row">
-        <a href="https://forms.gle/xBcjzoEzmiNB5uwe6" target="_blank" class="register-btn">Register</a>
+        <a href="https://forms.gle/xBcjzoEzmiNB5uwe6" target="_blank" rel="noopener" class="register-btn">Register</a>
 
         <a href="competition-gallery.html" class="gallery-link-btn">
           <div class="btn-title">PRABHA '26</div>
@@ -474,7 +393,7 @@
 
   <section id="contact">
     <div class="reveal visible">
-      <h2 class="contact-logo"><img src="https://kvpas-official.com/BR.png" style="width:523px; max-width: 100%;"></h2>
+      <h2 class="contact-logo"><img src="https://kvpas-official.com/BR.png" alt="KVPAS" style="width:523px; max-width: 100%;"></h2>
       <p class="contact-body" style="margin-top: -0.5rem;">SINCE 1959</p>
       <div style="display: flex; justify-content: center;">
         <p class="footer-para" style="margin-top: 1rem;">
@@ -483,19 +402,19 @@
       </div>
 
       <div class="footer-socials" style="margin-top: 3rem;">
-        <a href="https://instagram.com/kvpas.official" target="_blank" class="social-btn" title="Instagram">
+        <a href="https://instagram.com/kvpas.official" target="_blank" rel="noopener" class="social-btn" title="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
           </svg>
         </a>
-        <a href="https://facebook.com/kvpas.official" target="_blank" class="social-btn" title="Facebook">
+        <a href="https://facebook.com/kvpas.official" target="_blank" rel="noopener" class="social-btn" title="Facebook">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
           </svg>
         </a>
-        <a href="https://whatsapp.com/channel/0029Vb5wqgQCRs1fmx8alK3a" target="_blank" class="social-btn" title="WhatsApp">
+        <a href="https://whatsapp.com/channel/0029Vb5wqgQCRs1fmx8alK3a" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
           <svg viewBox="0 0 35 35" fill="currentColor" stroke="none">
             <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058 0-.144-.03-.215-.1-.172-2.434-1.39-2.678-1.39zm-2.908 7.593c-1.747 0-3.48-.53-4.942-1.49L7.793 24.41l1.132-3.337a8.955 8.955 0 0 1-1.72-5.272c0-4.955 4.04-8.995 8.997-8.995S25.2 10.845 25.2 15.8c0 4.958-4.04 8.998-8.998 8.998zm0-19.798c-5.96 0-10.8 4.842-10.8 10.8 0 1.964.53 3.898 1.546 5.574L5 27.176l5.974-1.92a10.807 10.807 0 0 0 16.03-9.455c0-5.958-4.842-10.8-10.802-10.8z" fill-rule="evenodd"/>
           </svg>
@@ -505,7 +424,7 @@
        <a href="privacy.html" class="footer-privacy" style="margin-top: 2rem;">Privacy Policy</a>
 
       <div class="footer-bottom-bar">
-        <a href="https://maps.app.goo.gl/JwiNjxxdod6jmEcc8" target="_blank" class="footer-contact-item">
+        <a href="https://maps.app.goo.gl/JwiNjxxdod6jmEcc8" target="_blank" rel="noopener" class="footer-contact-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
             <circle cx="12" cy="10" r="3"/>
@@ -538,7 +457,7 @@
     <div class="fooster-logo">
       <p style="font-size: .9rem; font-weight: 100;">
         © 2026 Created by
-        <a href="https://github.com/aknar-prince" target="blank"
+        <a href="https://github.com/aknar-prince" target="_blank" rel="noopener"
            style="color:#ffffffc2; font-weight:bold; text-decoration:none;">Aknar®</a>
       </p>
     </div>
@@ -586,18 +505,10 @@
     </div>
   </div>
 
+  <script src="site.js"></script>
   <script>
 
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 80);
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => io.observe(el));
+    kvpasReveal({ step: 80, threshold: 0.12 });
 
     const timerEl = document.getElementById('countdown-timer');
     const deadline = new Date(timerEl.dataset.deadline).getTime();
@@ -721,12 +632,6 @@
       draw(0);
     })();
 
-    document.addEventListener('click', (e) => {
-      const nav = document.querySelector('.mobile-nav');
-        if (!nav || !nav.classList.contains('open')) return;
-        if (nav.contains(e.target) || e.target.closest('.menu-toggle')) return;
-    nav.classList.remove('open');
-    });
   </script>
 </body>
 </html>
