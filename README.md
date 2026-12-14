@@ -1,6 +1,6 @@
 # KVPAS — Kegalu Vidyalaya Photographic Art Society
 
-Official website of the **Kegalu Vidyalaya Photographic Art Society (KVPAS).** Established in 1959, we are proudly one of the first 10 photographic societies ever started in Sri Lankan schools, and one of our school's oldest student societies. This site showcases our events, our team, our annual photographic competition (PRABHA) and its results.
+Official website of the **Kegalu Vidyalaya Photographic Art Society (KVPAS)**. Established in 1959, we are proudly one of the first 10 photographic societies ever started in Sri Lankan schools, and one of our school's oldest student societies. This site showcases our events, our team, our annual photographic competition (PRABHA) and its results.
 
 🌐 **Live site:** https://kvpas-official.com
 
@@ -37,7 +37,7 @@ KVPAS is a **static website** — there is no framework, no build step and no ba
 
 | Layer | Technology |
 |-------|------------|
-| Markup / styling / behaviour | Plain HTML5, CSS3 and vanilla JavaScript (each page keeps its own inline `<style>` and `<script>`) |
+| Markup / styling / behaviour | Plain HTML5, CSS3 and vanilla JavaScript: shared `styles.css` and `site.js`, plus a page-specific `<style>` / `<script>` block inside each page |
 | Fonts | Google Fonts: Big Shoulders Stencil Display, Playfair Display, Inter |
 | Hosting | Firebase Hosting |
 | Registration form | Google Forms |
@@ -55,6 +55,8 @@ KVPAS/
 ├── contact.html              # Contact details
 ├── privacy.html              # Privacy policy
 ├── sitemap.xml
+├── styles.css                # Shared styles (reset, nav, footer…) used by every page
+├── site.js                   # Shared scripts (mobile menu, scroll reveal) used by every page
 ├── BR.png                    # Logo used in nav and footer
 ├── JK.webp                   # Preloader logo
 ├── BG-cover.mp4              # Home page hero video
@@ -196,7 +198,7 @@ Contributions are welcome. Please keep in mind:
 3. Open a pull request describing what changed and why.
 4. All updates must be reviewed by the repository admins, who push approved changes to the production web page.
 
-Please keep the existing style: shared colours are defined as CSS variables in `:root`, and the navigation and footer are repeated on every page, so a change to one usually needs to be repeated on all of them.
+Please keep the existing structure: shared styles live in `styles.css` and shared behaviour in `site.js`, while anything specific to one page stays in that page's own `<style>` / `<script>` block (which loads after `styles.css`, so it can override it). Colours are CSS variables defined in each page's `:root`. The navigation and footer HTML is still repeated on every page, so a change to either must be made in all 7 files.
 
 ## Team & Contact
 
